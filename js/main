@@ -1,0 +1,11 @@
+js/main.js
+
+function login(event) {
+  event.preventDefault();
+  alert("Login functionality will be added later.");
+}
+
+function signup(event) {
+  event.preventDefault();
+  alert("Signup functionality will be added later.");
+}

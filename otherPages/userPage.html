@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | AB Tech Security Edu</title>
+    <link rel="stylesheet" href="./userPage.css" />
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
+        <div class="nav-container">
+             <div class="logo">
+                    <a href="../index.html" class="logo-link">
+                        <img src="../images/edu logo.png" alt="">
+                    </a>
+                </div>
+
+            <nav class="nav-links">
+                <a href="#">My Courses</a>
+                <a href="#">Labs</a>
+                <a href="#">Certifications</a>
+                <a href="#">Resources</a>
+                <a href="#">Profile</a>
+                <a href="#" class="logout-btn">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= DASHBOARD HERO ================= -->
+    <section class="dashboard-hero">
+        <h1>Welcome Back, <span id="studentName">Student</span></h1>
+        <p>Your personalized ICT & Cybersecurity learning dashboard</p>
+    </section>
+
+    <!-- ================= DASHBOARD CONTENT ================= -->
+    <section class="dashboard-content">
+
+        <!-- Overview Cards -->
+        <div class="overview-cards">
+
+            <div class="overview-card">
+                <h3>Courses Enrolled</h3>
+                <p class="metric">5</p>
+            </div>
+
+            <div class="overview-card">
+                <h3>Labs Completed</h3>
+                <p class="metric">12</p>
+            </div>
+
+            <div class="overview-card">
+                <h3>Overall Progress</h3>
+                <p class="metric">68%</p>
+                <progress value="68" max="100"></progress>
+            </div>
+
+        </div>
+
+        <!-- My Learning Section -->
+        <div class="learning-section">
+            <h2>My Learning</h2>
+
+            <div class="learning-grid">
+
+                <div class="learning-card">
+                    <h3>ICT Fundamentals</h3>
+                    <p>Computer hardware, operating systems, cloud basics</p>
+                    <button>Continue</button>
+                </div>
+
+                <div class="learning-card">
+                    <h3>Cybersecurity Essentials</h3>
+                    <p>Threats, vulnerabilities, defensive techniques</p>
+                    <button>Resume</button>
+                </div>
+
+                <div class="learning-card">
+                    <h3>Hands-On Labs</h3>
+                    <p>Linux, networking, security tools</p>
+                    <button>Enter Lab</button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Certifications -->
+        <div class="cert-section">
+            <h2>Certification Path</h2>
+
+            <table>
+                <tr>
+                    <th>Certification</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                <tr>
+                    <td>CompTIA ITF+</td>
+                    <td>Completed</td>
+                    <td><button disabled>Completed</button></td>
+                </tr>
+                <tr>
+                    <td>CompTIA Security+</td>
+                    <td>In Progress</td>
+                    <td><button>Continue</button></td>
+                </tr>
+                <tr>
+                    <td>CEH</td>
+                    <td>Not Started</td>
+                    <td><button>Start</button></td>
+                </tr>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-brand">
+                 <div class="footer-logo">
+                   <img src="../images/edu logo.png" alt="">
+                </div>
+                <p>
+                    Empowering the next generation of ICT and cybersecurity professionals
+                    with accessible, industry-aligned training.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="#">Home</a>
+                <a href="#">ICT Fundamentals</a>
+                <a href="#">Cybersecurity</a>
+                <a href="#">Hands-On Labs</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <a href="#">Certifications</a>
+                <a href="#">Study Materials</a>
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+            </div>
+
+            <div class="footer-connect">
+                <h4>Connect</h4>
+                <p>📧 info@abtechsecurityedu.com</p>
+                <div class="socials">
+                    <a href="#">𝕏</a>
+                    <a href="#">in</a>
+                    <a href="#">⌂</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2025 abtechsecurityedu. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        /* ================= USER AUTH CHECK ================= */
+        const isAuthenticated = localStorage.getItem("isAuthenticated");
+
+        // Redirect if not logged in
+        if (isAuthenticated !== "true") {
+            window.location.href = "./login.html";
+        }
+
+        /* ================= BASIC USER INFO ================= */
+        const studentName = localStorage.getItem("studentName") || "Student";
+        const studentGender = localStorage.getItem("studentGender") || "Not specified";
+
+        /* ================= SYSTEM-GENERATED STUDENT ID ================= */
+        let studentId = localStorage.getItem("studentId");
+
+        if (!studentId) {
+            const year = new Date().getFullYear();
+            const random = Math.floor(100000 + Math.random() * 900000);
+            studentId = `ABTECH-${year}-${random}`;
+            localStorage.setItem("studentId", studentId);
+        }
+
+        /* ================= REGISTERED PROGRAM AND COURSE ================= */
+        const registeredProgram = localStorage.getItem("registeredProgram");
+        const registeredCourse = localStorage.getItem("registeredCourse");
+
+        /* ================= DISPLAY STUDENT NAME ================= */
+        document.getElementById("studentName").textContent = studentName;
+
+        /* ================= NAVBAR DISPLAY ================= */
+        if (registeredProgram && registeredCourse) {
+            showProfile();
+        } else if (registeredProgram && !registeredCourse) {
+            document.getElementById("courseRegistration").style.display = "block";
+        } else {
+            document.getElementById("programRegistration").style.display = "block";
+        }
+
+        /* ================= PROFILE DISPLAY FUNCTION ================= */
+        function showProfile() {
+            document.getElementById("profileName").textContent = studentName;
+            document.getElementById("profileGender").textContent = studentGender;
+            document.getElementById("profileId").textContent = studentId;
+            document.getElementById("profileProgram").textContent = registeredProgram;
+            document.getElementById("profileCourse").textContent = registeredCourse;
+
+            document.getElementById("studentProfile").style.display = "block";
+        }
+
+        /* ================= PROGRAM REGISTRATION ================= */
+        const programForm = document.getElementById("programForm");
+        if (programForm) {
+            programForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const program = document.getElementById("programSelect").value;
+                if (!program) return;
+                localStorage.setItem("registeredProgram", program);
+                location.reload();
+            });
+        }
+
+        /* ================= COURSE REGISTRATION ================= */
+        const courseForm = document.getElementById("courseForm");
+        if (courseForm) {
+            courseForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const course = document.getElementById("courseSelect").value;
+                if (!course) return;
+                localStorage.setItem("registeredCourse", course);
+                location.reload();
+            });
+        }
+
+        /* ================= LOGOUT FUNCTION ================= */
+        const logoutBtn = document.querySelector(".logout-btn");
+        if (logoutBtn) {
+            logoutBtn.addEventListener("click", () => {
+                localStorage.clear();
+                window.location.href = "./login.html";
+            });
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./signup.css">
+</head>
+<body>
+    <body style="background-image:url(../background.avif);">
+    <!-- ================= NAVBAR ================= -->
+    <section>
+        <header class="navbar">
+            <div class="nav-container">
+                 <div class="logo">
+                    <a href="../index.html" class="logo-link">
+                        <img src="../images/edu logo.png" alt="">
+                    </a>
+                </div>
+
+                <nav class="nav-links">
+                    <a href="#">ICT Fundamentals</a>
+                    <a href="#">Cybersecurity</a>
+                    <a href="#">Hands-On Labs</a>
+                    <a href="#">Certifications</a>
+                    <a href="#">Resources</a>
+                    <a href="#">About</a>
+                    <a href="./login.html">Log-In</a>
+                </nav>
+            </div>
+        </header>
+    </section>
+    <!-- ================= SIGNUP FORM ================= -->
+    <section class="signup-section">
+        <div class="signup-container">
+            <h2>REGISTER</h2>
+            <form action="#" method="post" class="signup-form">
+                <div>
+                <label for="number">Number</label>
+                <input type="number" id="number" name="number" required>
+                </div>
+                <div>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+                </div>
+                <div>
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+                </div>
+                <div>
+                <label for="confirm-password">Confirm Password</label>
+                <input type="password" id="confirm-password" name="confirm-password" required>
+                </div>
+                <button type="submit" class="btn primary">SIGN-UP</button>
+            </form>
+            <p class="login-link">Already have an account? <a href="./login.html">Log-In here</a></p>
+        </div>
+    </section>
+     <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-brand">
+                 <div class="footer-logo">
+                   <img src="../images/edu logo.png" alt="">
+                </div>
+                <p>
+                    Empowering the next generation of ICT and cybersecurity professionals
+                    with accessible, industry-aligned training.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="#">Home</a>
+                <a href="#">ICT Fundamentals</a>
+                <a href="#">Cybersecurity</a>
+                <a href="#">Hands-On Labs</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <a href="#">Certifications</a>
+                <a href="#">Study Materials</a>
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+            </div>
+
+            <div class="footer-connect">
+                <h4>Connect</h4>
+                <p>📧 info@abtechsecurityedu.com</p>
+                <div class="socials">
+                    <a href="#">𝕏</a>
+                    <a href="#">in</a>
+                    <a href="#">⌂</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2025 abtechsecurityedu. All rights reserved.
+        </div>
+    </footer>
+</body>
+<script>
+document.getElementById("signupForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const fullName = document.getElementById("fullName").value.trim();
+    const phone = document.getElementById("number").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirm-password").value;
+
+    /* ================= VALIDATION ================= */
+    if (!fullName || !phone || !email || !password || !confirmPassword) {
+        alert("All fields are required.");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        alert("Passwords do not match.");
+        return;
+    }
+
+    /* ================= LOAD USERS ================= */
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+
+    /* ================= DUPLICATE CHECK ================= */
+    const userExists = users.some(user => user.email === email);
+    if (userExists) {
+        alert("User already exists. Please log in.");
+        window.location.href = "./login.html";
+        return;
+    }
+
+    /* ================= SAVE USER ================= */
+    users.push({
+        fullName,
+        phone,
+        email,
+        password,
+        role: "student"
+    });
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("Registration successful. Please log in.");
+    window.location.href = "./login.html";
+});
+</script>
+</html>
