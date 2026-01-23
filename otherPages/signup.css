@@ -8,39 +8,111 @@ body {
     background-color: #020617;
     color: #ffffff;
 }
-
 /* ================= NAVBAR ================= */
-.navbar {
-    background: #020617;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+/* ---------------- DESKTOP NAV ---------------- */
+.nav-container{
+    background-color: #020617;
+}
+.nav-links-desktop {
+    display: flex;
+    gap: 16px;
 }
 
-.nav-container {
-    max-width: 1200px;
-    margin: auto;
-    padding: 16px 24px;
+.nav-links-desktop a {
+    text-decoration: none;
+    color: #cbd5e1;
+    font-size: 15px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.nav-links-desktop a:hover {
+    color: #020617;
+    background-color: #38bdf8;
+}
+.logo{
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding:20px;
 }
-
 .logo img{
     width: 120px;
 }
 
-.nav-links a {
-    margin-left: 24px;
-    text-decoration: none;
-    color: #cbd5e1;
-    font-size: 15px;
-    transition: color 0.3s ease;
+/* ---------------- HAMBURGER MENU ---------------- */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
 }
 
-.nav-links a:hover {
-    color: #0a0a0a;
-    background-color: #38bdf8;
-    padding: 4px 8px;
-    border-radius: 8px;
+.hamburger span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #cbd5e1;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* Mobile nav */
+.nav-links-mobile {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 250px;
+    height: 100%;
+    background-color: #020617;
+    flex-direction: column;
+    padding: 60px 20px;
+    gap: 20px;
+    transition: right 0.3s ease;
+    z-index: 200;
+}
+
+.nav-links-mobile a {
+    color: #cbd5e1;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+/* Return button inside mobile menu */
+.menu-return {
+    background: none;
+    border: none;
+    color: #38bdf8;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 20px;
+    text-align: left;
+    padding: 0;
+}
+
+.menu-return:hover {
+    color: #0ea5e9;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 850px) {
+    /* Hide desktop links */
+    .nav-links-desktop {
+        display: none;
+    }
+
+    /* Show hamburger & mobile menu */
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-links-mobile.open {
+        right: 0;
+        display: flex;
+    }
 }
 .signup-section{
     display: flex;

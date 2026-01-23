@@ -8,24 +8,49 @@
     <link rel="stylesheet" href="./userPage.css" />
 </head>
 
-<body>
+<body style="background-image: url(../images/background.avif);">
 
-    <!-- ================= NAVBAR ================= -->
+   <!-- ================= NAVBAR ================= -->
+
     <header class="navbar">
         <div class="nav-container">
-             <div class="logo">
-                    <a href="../index.html" class="logo-link">
-                        <img src="../images/edu logo.png" alt="">
-                    </a>
-                </div>
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="../images/edu logo.png" alt="AB Tech Logo">
+                </a>
+                <!-- </div> -->
 
-            <nav class="nav-links">
-                <a href="#">My Courses</a>
-                <a href="#">Labs</a>
+                <!-- Desktop Links -->
+                <nav class="nav-links-desktop">
+                    <a href="#">ICT Fundamentals</a>
+                    <a href="#">Cybersecurity</a>
+                    <a href="#">Hands-On Labs</a>
+                    <a href="#">Certifications</a>
+                    <a href="#">Resources</a>
+                    <a href="#">About</a>
+                    <a href="./signup.html">Sign-up</a>
+                </nav>
+
+
+                <!-- Hamburger for mobile -->
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <!-- Mobile sliding menu -->
+            <nav class="nav-links-mobile" id="nav-links">
+                <!-- Return button -->
+                <button class="menu-return" id="menuReturn">← Return</button>
+
+                <a href="#">ICT Fundamentals</a>
+                <a href="#">Cybersecurity</a>
+                <a href="#">Hands-On Labs</a>
                 <a href="#">Certifications</a>
                 <a href="#">Resources</a>
-                <a href="#">Profile</a>
-                <a href="#" class="logout-btn">Logout</a>
+                <a href="#">About</a>
+                <a href="../index.html">Log-Out</a>
             </nav>
         </div>
     </header>
@@ -117,13 +142,13 @@
 
     </section>
 
-    <!-- ================= FOOTER ================= -->
+     <!-- ================= FOOTER ================= -->
     <footer class="footer">
         <div class="footer-container">
 
             <div class="footer-brand">
-                 <div class="footer-logo">
-                   <img src="../images/edu logo.png" alt="">
+                <div class="footer-logo">
+                    <img src="../images/edu logo.png" alt="">
                 </div>
                 <p>
                     Empowering the next generation of ICT and cybersecurity professionals
@@ -163,90 +188,70 @@
             © 2025 abtechsecurityedu. All rights reserved.
         </div>
     </footer>
-
+     <!-- ================= HAMBURGER SCRIPT ================= -->
     <script>
-        /* ================= USER AUTH CHECK ================= */
-        const isAuthenticated = localStorage.getItem("isAuthenticated");
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        const menuReturn = document.getElementById('menuReturn');
 
-        // Redirect if not logged in
-        if (isAuthenticated !== "true") {
-            window.location.href = "./login.html";
-        }
-
-        /* ================= BASIC USER INFO ================= */
-        const studentName = localStorage.getItem("studentName") || "Student";
-        const studentGender = localStorage.getItem("studentGender") || "Not specified";
-
-        /* ================= SYSTEM-GENERATED STUDENT ID ================= */
-        let studentId = localStorage.getItem("studentId");
-
-        if (!studentId) {
-            const year = new Date().getFullYear();
-            const random = Math.floor(100000 + Math.random() * 900000);
-            studentId = `ABTECH-${year}-${random}`;
-            localStorage.setItem("studentId", studentId);
-        }
-
-        /* ================= REGISTERED PROGRAM AND COURSE ================= */
-        const registeredProgram = localStorage.getItem("registeredProgram");
-        const registeredCourse = localStorage.getItem("registeredCourse");
-
-        /* ================= DISPLAY STUDENT NAME ================= */
-        document.getElementById("studentName").textContent = studentName;
-
-        /* ================= NAVBAR DISPLAY ================= */
-        if (registeredProgram && registeredCourse) {
-            showProfile();
-        } else if (registeredProgram && !registeredCourse) {
-            document.getElementById("courseRegistration").style.display = "block";
-        } else {
-            document.getElementById("programRegistration").style.display = "block";
-        }
-
-        /* ================= PROFILE DISPLAY FUNCTION ================= */
-        function showProfile() {
-            document.getElementById("profileName").textContent = studentName;
-            document.getElementById("profileGender").textContent = studentGender;
-            document.getElementById("profileId").textContent = studentId;
-            document.getElementById("profileProgram").textContent = registeredProgram;
-            document.getElementById("profileCourse").textContent = registeredCourse;
-
-            document.getElementById("studentProfile").style.display = "block";
-        }
-
-        /* ================= PROGRAM REGISTRATION ================= */
-        const programForm = document.getElementById("programForm");
-        if (programForm) {
-            programForm.addEventListener("submit", (e) => {
-                e.preventDefault();
-                const program = document.getElementById("programSelect").value;
-                if (!program) return;
-                localStorage.setItem("registeredProgram", program);
-                location.reload();
+        if (hamburger && navLinks) {
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('open');
+                hamburger.classList.toggle('active');
             });
         }
 
-        /* ================= COURSE REGISTRATION ================= */
-        const courseForm = document.getElementById("courseForm");
-        if (courseForm) {
-            courseForm.addEventListener("submit", (e) => {
-                e.preventDefault();
-                const course = document.getElementById("courseSelect").value;
-                if (!course) return;
-                localStorage.setItem("registeredCourse", course);
-                location.reload();
+        if (menuReturn) {
+            menuReturn.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                hamburger.classList.remove('active');
             });
         }
 
-        /* ================= LOGOUT FUNCTION ================= */
-        const logoutBtn = document.querySelector(".logout-btn");
-        if (logoutBtn) {
-            logoutBtn.addEventListener("click", () => {
-                localStorage.clear();
-                window.location.href = "./login.html";
+        if (navLinks) {
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('open');
+                    hamburger.classList.remove('active');
+                });
             });
         }
+
+        document.addEventListener('click', (e) => {
+            if (
+                navLinks &&
+                hamburger &&
+                !navLinks.contains(e.target) &&
+                !hamburger.contains(e.target)
+            ) {
+                navLinks.classList.remove('open');
+                hamburger.classList.remove('active');
+            }
+        });
     </script>
-
 </body>
+ <script src="https://www.gstatic.com/firebasejs/10.3.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.3.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.3.0/firebase-firestore-compat.js"></script>
+    <script src="./js/firebase.js"></script>
+<script>
+  // TEMP AUTH CHECK (to be replaced with Firebase listener next)
+  if (localStorage.getItem("isAuthenticated") !== "true") {
+    window.location.href = "./otherPages/login.html";
+  }
+
+  // Display student name if available
+  const studentName = localStorage.getItem("studentName") || "Student";
+  document.getElementById("studentName").textContent = studentName;
+
+  // Logout
+  const logoutBtn = document.querySelector(".logout-btn");
+  logoutBtn.addEventListener("click", () => {
+    localStorage.clear();
+    auth.signOut();
+    window.location.href = "./login.html";
+  });
+</script>
+
+
 </html>

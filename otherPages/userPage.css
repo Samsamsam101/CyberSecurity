@@ -8,50 +8,114 @@ body {
     background-color: #020617;
     color: #ffffff;
 }
-
 /* ================= NAVBAR ================= */
-.navbar {
-    background: #020617;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+/* ---------------- DESKTOP NAV ---------------- */
+.nav-container{
+    background-color: #020617;
+}
+.nav-links-desktop {
+    display: flex;
+    gap: 16px;
 }
 
-.nav-container {
-    max-width: 1200px;
-    margin: auto;
-    padding: 16px 24px;
+.nav-links-desktop a {
+    text-decoration: none;
+    color: #cbd5e1;
+    font-size: 15px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.nav-links-desktop a:hover {
+    color: #020617;
+    background-color: #38bdf8;
+}
+.logo{
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding:20px;
+}
+.logo img{
+    width: 120px;
 }
 
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 600;
+/* ---------------- HAMBURGER MENU ---------------- */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #cbd5e1;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* Mobile nav */
+.nav-links-mobile {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 250px;
+    height: 100%;
+    background-color: #020617;
+    flex-direction: column;
+    padding: 60px 20px;
+    gap: 20px;
+    transition: right 0.3s ease;
+    z-index: 200;
+}
+
+.nav-links-mobile a {
+    color: #cbd5e1;
     font-size: 18px;
-}
-
-.logo-link {
     text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+}
+
+/* Return button inside mobile menu */
+.menu-return {
+    background: none;
+    border: none;
     color: #38bdf8;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 20px;
+    text-align: left;
+    padding: 0;
 }
 
-.logo-link:hover {
-    background-color: #38bdf8;
-    padding: 4px 8px;
-    border-radius: 8px;
-    color: #020617;
+.menu-return:hover {
+    color: #0ea5e9;
 }
 
-.logo-icon {
-    background: #0ea5e9;
-    border-radius: 8px;
-    padding: 6px 8px;
-    font-size: 20px;
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 850px) {
+    /* Hide desktop links */
+    .nav-links-desktop {
+        display: none;
+    }
+
+    /* Show hamburger & mobile menu */
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-links-mobile.open {
+        right: 0;
+        display: flex;
+    }
+}
+.logo img{
+    width: 120px;
 }
 
 .nav-links a {
@@ -70,7 +134,7 @@ body {
 }
 /* ================= DASHBOARD HERO ================= */
 .dashboard-hero {
-    background:
+        background:
         linear-gradient(
             rgba(2, 6, 23, 0.8),
             rgba(2, 6, 23, 0.95)
@@ -95,7 +159,6 @@ body {
 /* ================= DASHBOARD CONTENT ================= */
 .dashboard-content {
     padding: 80px 8%;
-    background: #020617;
 }
 
 /* ================= OVERVIEW CARDS ================= */
@@ -107,11 +170,7 @@ body {
 }
 
 .overview-card {
-    background: linear-gradient(
-        180deg,
-        rgba(30, 41, 59, 0.9),
-        rgba(15, 23, 42, 0.6)
-    );
+    background-color: #020617;
     border-radius: 16px;
     padding: 30px;
     text-align: center;
@@ -150,8 +209,12 @@ body {
 .learning-section h2,
 .cert-section h2 {
     font-size: 28px;
-    color: #e5e7eb;
+    color: #38bdf8;
+    background-color: #000000;
     margin-bottom: 24px;
+    padding: 2px;
+    border-radius: 8px;
+    text-align: center;
 }
 
 .learning-grid {
@@ -161,11 +224,7 @@ body {
 }
 
 .learning-card {
-    background: linear-gradient(
-        180deg,
-        rgba(30, 41, 59, 0.9),
-        rgba(15, 23, 42, 0.4)
-    );
+    background-color: #020617;
     border-radius: 16px;
     padding: 30px;
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
@@ -215,11 +274,7 @@ body {
     width: 100%;
     border-radius: 16px;
     overflow: hidden;
-    background: linear-gradient(
-        180deg,
-        rgba(30, 41, 59, 0.95),
-        rgba(15, 23, 42, 0.7)
-    );
+    background-color: #020617;
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 

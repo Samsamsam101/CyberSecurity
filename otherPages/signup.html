@@ -1,68 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="./signup.css">
 </head>
-<body>
-    <body style="background-image:url(../images/background.avif);">
-    <!-- ================= NAVBAR ================= -->
-    <section>
-        <header class="navbar">
-            <div class="nav-container">
-                 <div class="logo">
-                    <a href="../index.html" class="logo-link">
-                        <img src="../images/edu logo.png" alt="">
-                    </a>
-                </div>
 
-                <nav class="nav-links">
+<body style="background-image:url(../images/background.avif);">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="../images/edu logo.png" alt="AB Tech Logo">
+                </a>
+
+                <!-- Desktop Links -->
+                <nav class="nav-links-desktop">
                     <a href="#">ICT Fundamentals</a>
                     <a href="#">Cybersecurity</a>
                     <a href="#">Hands-On Labs</a>
                     <a href="#">Certifications</a>
                     <a href="#">Resources</a>
                     <a href="#">About</a>
-                    <a href="./login.html">Log-In</a>
+                    <a href="./login.html">Sign-In</a>
                 </nav>
+
+                <!-- Hamburger -->
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
             </div>
-        </header>
-    </section>
-    <!-- ================= SIGNUP FORM ================= -->
+
+            <!-- Mobile Menu -->
+            <nav class="nav-links-mobile" id="nav-links">
+                <button class="menu-return" id="menuReturn">← Return</button>
+                <a href="#">ICT Fundamentals</a>
+                <a href="#">Cybersecurity</a>
+                <a href="#">Hands-On Labs</a>
+                <a href="#">Certifications</a>
+                <a href="#">Resources</a>
+                <a href="#">About</a>
+                <a href="./signup.html">Sign-up</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= SIGNUP SECTION ================= -->
     <section class="signup-section">
         <div class="signup-container">
-            <h2>REGISTER</h2>
-            <form action="#" method="post" class="signup-form">
-                <div>
+            <h2>Create Account</h2>
+
+            <!-- FORM STRUCTURE PRESERVED -->
+            <form id="signupForm" action="#" method="post" class="signup-form">
+
+                <label for="gender">Gender</label>
+                <select id="gender" required>
+                    <option value="">Select</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+
                 <label for="number">Number</label>
-                <input type="number" id="number" name="number" required>
-                </div>
-                <div>
+                <input type="number" id="number" required>
+
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
-                </div>
-                <div>
+                <input type="email" id="email" required>
+
                 <label for="password">Password</label>
-                <input type="password" id="password" name="password" required>
-                </div>
-                <div>
-                <label for="confirm-password">Confirm Password</label>
-                <input type="password" id="confirm-password" name="confirm-password" required>
-                </div>
-                <button type="submit" class="btn primary">SIGN-UP</button>
+                <input type="password" id="password" required>
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" required>
+
+                <button type="submit" class="btn primary">Sign Up</button>
             </form>
-            <p class="login-link">Already have an account? <a href="./login.html">Log-In here</a></p>
+
+            <p class="login-link">
+                Already have an account?
+                <a href="./login.html">Login</a>
+            </p>
         </div>
     </section>
-     <!-- ================= FOOTER ================= -->
+
+    <!-- ================= FOOTER ================= -->
     <footer class="footer">
         <div class="footer-container">
 
             <div class="footer-brand">
-                 <div class="footer-logo">
-                   <img src="../images/edu logo.png" alt="">
+                <div class="footer-logo">
+                    <img src="../images/edu logo.png" alt="">
                 </div>
                 <p>
                     Empowering the next generation of ICT and cybersecurity professionals
@@ -102,52 +134,88 @@
             © 2025 abtechsecurityedu. All rights reserved.
         </div>
     </footer>
+
+    <!-- ================= HAMBURGER SCRIPT ================= -->
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        const menuReturn = document.getElementById('menuReturn');
+
+        if (hamburger && navLinks) {
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('open');
+                hamburger.classList.toggle('active');
+            });
+        }
+
+        if (menuReturn) {
+            menuReturn.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                hamburger.classList.remove('active');
+            });
+        }
+
+        if (navLinks) {
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('open');
+                    hamburger.classList.remove('active');
+                });
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (
+                navLinks &&
+                hamburger &&
+                !navLinks.contains(e.target) &&
+                !hamburger.contains(e.target)
+            ) {
+                navLinks.classList.remove('open');
+                hamburger.classList.remove('active');
+            }
+        });
+    </script>
+
+    <!-- ================= SIGNUP LOGIC ================= -->
+    <script>
+        document.getElementById("signupForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const gender = document.getElementById("gender").value;
+            const number = document.getElementById("number").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match");
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem("users")) || [];
+
+            const userExists = users.some(user => user.email === email);
+            if (userExists) {
+                alert("Account already exists. Please login.");
+                window.location.href = "./login.html";
+                return;
+            }
+
+            users.push({
+                gender,
+                number,
+                email,
+                password,
+                role: "student"
+            });
+
+            localStorage.setItem("users", JSON.stringify(users));
+
+            alert("Registration successful. Please login.");
+            window.location.href = "./login.html";
+        });
+    </script>
+
 </body>
-<script>
-document.getElementById("signupForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-
-    const fullName = document.getElementById("fullName").value.trim();
-    const phone = document.getElementById("number").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-    const confirmPassword = document.getElementById("confirm-password").value;
-
-    /* ================= VALIDATION ================= */
-    if (!fullName || !phone || !email || !password || !confirmPassword) {
-        alert("All fields are required.");
-        return;
-    }
-
-    if (password !== confirmPassword) {
-        alert("Passwords do not match.");
-        return;
-    }
-
-    /* ================= LOAD USERS ================= */
-    const users = JSON.parse(localStorage.getItem("users")) || [];
-
-    /* ================= DUPLICATE CHECK ================= */
-    const userExists = users.some(user => user.email === email);
-    if (userExists) {
-        alert("User already exists. Please log in.");
-        window.location.href = "./login.html";
-        return;
-    }
-
-    /* ================= SAVE USER ================= */
-    users.push({
-        fullName,
-        phone,
-        email,
-        password,
-        role: "student"
-    });
-
-    localStorage.setItem("users", JSON.stringify(users));
-
-    alert("Registration successful. Please log in.");
-    window.location.href = "./login.html";
-});
-</script>
 </html>

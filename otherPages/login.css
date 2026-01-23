@@ -10,78 +10,165 @@
 body {
     background-color: #020617;
     color: #ffffff;
+    min-height: 100vh;
 }
 
 /* ================= NAVBAR ================= */
-.navbar {
-    background: #020617;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+/* ---------------- DESKTOP NAV ---------------- */
+.nav-container{
+    background-color: #020617;
 }
-
-.nav-container {
-    max-width: 1200px;
-    margin: auto;
-    padding: 16px 24px;
+.nav-links-desktop {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-
+    gap: 16px;
 }
 
-.logo img{
-    width: 120px;
-}
-.nav-links a {
-    margin-left: 24px;
+.nav-links-desktop a {
     text-decoration: none;
     color: #cbd5e1;
     font-size: 15px;
-    transition: color 0.3s ease;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
 }
 
-.nav-links a:hover {
-    color: #0a0a0a;
+.nav-links-desktop a:hover {
+    color: #020617;
     background-color: #38bdf8;
-    padding: 4px 8px;
-    border-radius: 8px;
 }
+.logo{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding:20px;
+}
+.logo img{
+    width: 120px;
+}
+
+/* ---------------- HAMBURGER MENU ---------------- */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #cbd5e1;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* Mobile nav */
+.nav-links-mobile {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 250px;
+    height: 100%;
+    background-color: #020617;
+    flex-direction: column;
+    padding: 60px 20px;
+    gap: 20px;
+    transition: right 0.3s ease;
+    z-index: 200;
+}
+
+.nav-links-mobile a {
+    color: #cbd5e1;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+/* Return button inside mobile menu */
+.menu-return {
+    background: none;
+    border: none;
+    color: #38bdf8;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 20px;
+    text-align: left;
+    padding: 0;
+}
+
+.menu-return:hover {
+    color: #0ea5e9;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 850px) {
+    /* Hide desktop links */
+    .nav-links-desktop {
+        display: none;
+    }
+
+    /* Show hamburger & mobile menu */
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-links-mobile.open {
+        right: 0;
+        display: flex;
+    }
+}
+
 /* ================= LOGIN FORM ================= */
+.login-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 16px;
+}
+
 .login-container {
+    width: 100%;
     max-width: 400px;
-    margin: 80px auto;
     padding: 32px;
     background-color: #1e293b;
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
+
 .login-container h2 {
     text-align: center;
     margin-bottom: 24px;
-    color: black;
+    color: #020617;
     background-color: #0ea5e9;
-    padding: 8px;
+    padding: 12px;
     border-radius: 8px;
     font-weight: 700;
 }
+
 .login-form label {
     display: block;
     margin-bottom: 8px;
     font-weight: 600;
 }
+
 .login-form input {
     width: 100%;
-    padding: 10px;
+    padding: 12px;
     margin-bottom: 16px;
     border: 1px solid #334155;
     border-radius: 8px;
     background-color: #0f172a;
     color: #ffffff;
 }
+
 .login-form input::placeholder {
     color: #94a3b8;
 }
+
 .login-form button {
-    width: 50%;
+    width: 100%;
     padding: 12px;
     background-color: #38bdf8;
     border: none;
@@ -89,47 +176,32 @@ body {
     color: #020617;
     font-weight: 600;
     cursor: pointer;
-    margin-left: 90px;
     transition: background-color 0.3s ease;
 }
+
 .login-form button:hover {
     background-color: #0ea5e9;
 }
-.login-container .forgot-password {
-    display: block;
+
+.forgot-password,
+.signup-link {
     text-align: center;
-    margin-top: 16px;
-    color: #94a3b8;
+    margin-top: 12px;
     font-size: 14px;
+    color: #94a3b8;
 }
-.login-container .forgot-password a{
+
+.forgot-password a,
+.signup-link a {
     color: #38bdf8;
     text-decoration: none;
 }
-.login-container .forgot-password:hover {
+
+.forgot-password a:hover,
+.signup-link a:hover {
     text-decoration: underline;
 }
-.login-container .signup-link {
-    display: block;
-    text-align: center;
-    margin-top: 16px;
-    color: #94a3b8;
-    font-size: 14px;
-}
-.login-container .signup-link a {
-    color: #38bdf8;
-    text-decoration: none;
-}
-.login-container .signup-link:hover {
-    text-decoration: underline;
-}
-/* ================= RESPONSIVE ================= */
-@media (max-width: 600px) {
-    .login-container {
-        margin: 40px 16px;
-        padding: 24px;
-    }
-}
+
 /* ================= FOOTER ================= */
 .footer {
     background: #020617;
@@ -197,6 +269,7 @@ body {
     font-size: 13px;
     color: #64748b;
 }
+
 /* ================= RESPONSIVE ================= */
 @media (max-width: 900px) {
     .footer-container {
@@ -213,5 +286,3 @@ body {
         grid-template-columns: 1fr;
     }
 }
-
-
